@@ -50,6 +50,10 @@ class Plugin {
 		// WP Help Scout Docs
 		new DocsReadBeforeContact(); // Contact form
 		
+		// WPForms: Correct Contact suggests the address that was meant for a mistyped domain, so WPForms' own
+		// "Did you mean …?" would be a second suggestion below it.
+		add_filter( 'wpforms_mailcheck_enabled', '__return_false' );
+		
 		// AffiliateWP
 		new PayAffiliatesThroughLastMonth(); // Payouts > Pay Affiliates
 	}
